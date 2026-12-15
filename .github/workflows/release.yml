@@ -11,8 +11,13 @@ on:
       - "mandala.c"
       - "README.md"
       - "LICENSE"
+      - "manifest.json"
+      - "preview.png"
+      - "contrib/omarchy/**"
       - "contrib/oh-my-zsh/**"
       - "tools/package_release.py"
+      - "tests/fixtures/**"
+      - "tests/test_omarchy_bridge.py"
       - "tests/test_package_release.py"
       - "tests/test_shellsaver.py"
 

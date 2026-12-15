@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.nekrasovp.mandalac",
+  "name": "mandalac screensaver",
+  "version": "0.1.0-experimental",
+  "author": "Pavel Krasnov",
+  "license": "MIT",
+  "description": "A live full-screen ASCII E8 mandala powered by mandalac's canonical native renderer.",
+  "kinds": [
+    "service"
+  ],
+  "entryPoints": {
+    "service": "contrib/omarchy/Service.qml"
+  },
+  "mandalac": {
+    "protocolVersion": 1,
+    "mode": "manual-preview",
+    "binary": "external-path-dependency"
+  }
+}
