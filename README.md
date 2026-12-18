@@ -29,6 +29,12 @@ make
 ./mandala
 ```
 
+To install the binary into a user-controlled prefix:
+
+```sh
+make install PREFIX="$HOME/.local"
+```
+
 Press `Ctrl+C` to stop. The alternate screen, cursor, and colors are restored
 on normal exit and on `SIGINT`, `SIGTERM`, `SIGHUP`, or `SIGQUIT`. The picture
 adapts to terminal resizing without changing the physical aspect ratio of the
@@ -239,6 +245,11 @@ make test-omz
 ```
 
 CI runs the renderer and PTY lifecycle tests on Linux and macOS x86_64/arm64.
+The Omarchy compatibility gate runs separately in a pinned Arch Linux container:
+
+```sh
+make test-omarchy-docker
+```
 
 The README animation is optional and requires Python 3 and Pillow:
 
@@ -261,6 +272,40 @@ MANDALAC_BIN=$PWD/mandala zsh contrib/oh-my-zsh/mandala.zsh --seconds 30
 ```
 
 ![Animated Oh My Zsh mandala preview](assets/omz-mandala.gif)
+
+## Omarchy plugin
+
+The repository is also an experimental **manual-preview** Omarchy plugin. It
+keeps the native renderer as the single source of truth: a bounded PTY bridge
+runs `mandala --shellsaver --fps 10`, while Quickshell maps the resulting 84×28
+cell frames onto a native Wayland overlay on every output.
+
+Install the binary first, then add the repository through Omarchy:
+
+```sh
+make
+make install PREFIX="$HOME/.local"
+command -v mandala
+omarchy plugin add https://github.com/nekrasovp/mandalac.git --enable
+```
+
+Start, inspect and stop the preview explicitly:
+
+```sh
+omarchy-shell mandalac start
+omarchy-shell mandalac status
+omarchy-shell mandalac stop
+```
+
+Any keyboard or pointer input stops the preview. The plugin intentionally does
+not replace Omarchy's idle or lock services. For development, `MANDALAC_BIN`
+may point to an explicit executable. Remove only the plugin with:
+
+```sh
+omarchy plugin remove io.github.nekrasovp.mandalac
+```
+
+The separately installed `mandala` binary is left in place.
 
 ## Release archives
 

@@ -1,0 +1,11 @@
+.git
+.github
+.gitignore
+assets
+dist
+docs
+mandala
+*.mp4
+*.webm
+__pycache__
+*.py[cod]
