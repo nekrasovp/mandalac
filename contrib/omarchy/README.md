@@ -1,7 +1,8 @@
 # mandalac for Omarchy — experimental plugin
 
-This is an **experimental manual preview**, not a released plugin. The mandalac
-repository itself is the plugin: its root `manifest.json` points to the service
+This is an **experimental manual preview**, not an idle screensaver
+replacement. The mandalac repository itself is the plugin: its root
+`manifest.json` points to the service
 in this directory. The service preserves the
 canonical `mandala --shellsaver` renderer by running it in a bounded PTY and drawing
 the resulting cell frames on one native Wayland layer surface per output.
